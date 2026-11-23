@@ -39,6 +39,11 @@ ecm_add_test(klazylocalizedstringtest.cpp
     LINK_LIBRARIES Qt6::Test KF6::I18n
 )
 
+ecm_add_test(klocalizedstringthreadtest.cpp
+    TEST_NAME "ki18n-klocalizedstringthreadtest"
+    LINK_LIBRARIES Qt6::Test KF6::I18n
+)
+
 if (TARGET ktranscript)
 ecm_add_test(ktranscripttest.cpp testhelpers.cpp
     TEST_NAME "ki18n-ktranscripttest"

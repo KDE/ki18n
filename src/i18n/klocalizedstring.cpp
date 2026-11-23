@@ -19,11 +19,13 @@
 #include <QHash>
 #include <QLibrary>
 #include <QList>
+#include <QMetaObject>
 #include <QMutexLocker>
 #include <QPluginLoader>
 #include <QRecursiveMutex>
 #include <QStandardPaths>
 #include <QStringList>
+#include <QThread>
 
 #include <common_helpers_p.h>
 #include <kcatalog_p.h>
@@ -345,17 +347,28 @@ void KLocalizedStringPrivateStatics::initializeLocaleLanguages()
     }
 }
 
+static void initializeLanguageChangeHandlerStartupHook();
+
 void KLocalizedStringPrivateStatics::initializeLanguageChangeHandler()
 {
-    if (languageChangeEventHandler || !QCoreApplication::instance()) {
+    QCoreApplication *app = QCoreApplication::instance();
+    if (!app) {
         return;
     }
 
-    languageChangeEventHandler = new LanguageChangeEventHandler(QCoreApplication::instance());
-    QCoreApplication::instance()->installEventFilter(languageChangeEventHandler);
+    if (QThread::currentThread() != app->thread()) {
+        QMetaObject::invokeMethod(app, &initializeLanguageChangeHandlerStartupHook, Qt::QueuedConnection);
+        return;
+    }
+
+    if (languageChangeEventHandler) {
+        return;
+    }
+
+    languageChangeEventHandler = new LanguageChangeEventHandler(app);
+    app->installEventFilter(languageChangeEventHandler);
 }
 
-// in case we were already called prior to QCoreApplication existing
 static void initializeLanguageChangeHandlerStartupHook()
 {
     if (staticsKLSP.exists()) {
@@ -363,6 +376,7 @@ static void initializeLanguageChangeHandlerStartupHook()
     }
 }
 
+// in case we were already called prior to QCoreApplication existing
 Q_COREAPP_STARTUP_FUNCTION(initializeLanguageChangeHandlerStartupHook)
 
 KLocalizedString::KLocalizedString()
