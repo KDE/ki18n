@@ -256,6 +256,7 @@ public:
     QByteArray ourDomain = QByteArrayLiteral("ki18n6");
     QByteArray applicationDomain;
     const QString codeLanguage = u"en_US"_s;
+    const QStringView codeBaseLanguage = QStringView(codeLanguage).left(codeLanguage.indexOf('_'_L1));
     QStringList localeLanguages;
     LanguageChangeEventHandler *languageChangeEventHandler = nullptr;
 
@@ -340,7 +341,6 @@ void KLocalizedStringPrivateStatics::initializeLocaleLanguages()
     // make sure "en" falls back to "en_US" rather than trying other languages first
     // this needs special-casing as the implicit fallback (lang_COUNTRY -> lang) doesn't
     // work here as we don't have an "en" translation, but an (implicit) "en_US" one
-    const auto codeBaseLanguage = QStringView(codeLanguage).left(codeLanguage.indexOf('_'_L1));
     auto it = std::find(localeLanguages.begin(), localeLanguages.end(), codeBaseLanguage);
     if (it != localeLanguages.end()) {
         *it = codeLanguage;
@@ -1262,7 +1262,7 @@ bool KLocalizedString::isApplicationTranslatedInto(const QString &language)
 {
     KLocalizedStringPrivateStatics *s = staticsKLSP();
 
-    return language == s->codeLanguage || !KCatalog::catalogLocaleDir(s->applicationDomain, language).isEmpty();
+    return language == s->codeLanguage || language == s->codeBaseLanguage || !KCatalog::catalogLocaleDir(s->applicationDomain, language).isEmpty();
 }
 
 QSet<QString> KLocalizedString::availableApplicationTranslations()
