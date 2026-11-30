@@ -44,7 +44,13 @@ target_include_directories(KF6I18nQml
 target_link_libraries(KF6I18nQml
     PUBLIC
         Qt6::Core
-        Qt6::QmlIntegration
+        # Qt6::QmlIntegration not in public link interface on purpose for now,
+        # as KF6I18nQml shares the CMake config file with KF6I18n and many consumers only use the latter,
+        # which then would have to also provide Qt6QmlIntegration development files for the build just for this.
+        # Listing it in the public interface without ensuring the target by the CMake config file can
+        # trigger CMake failing over "target was not found" when checking for linked libraries their
+        # targets as listed in IMPORTED_LINK_DEPENDENT_LIBRARIES_<build>.
+        # TODO: introduce separate CMake config file for KF6I18nQml
     PRIVATE
         KF6I18n
         Qt6::Qml
@@ -71,10 +77,8 @@ install(FILES
 ecm_add_installed_library_check(KF6I18nQml
     PACKAGE_NAME "KF6I18n"
     PACKAGE_TARGET_NAMESPACE "KF6::"
-    # CMake config file shared with KF6I18n, many consumers only use that
-    # would not prefer to have CMake config file still check for Qt6QmlIntegration
-    # TODO: itnroduce separate CMake config file for KF6I18nQml
     EXTRA_DEPENDENCIES Qt6QmlIntegration ${REQUIRED_QT_VERSION}
+    EXTRA_LINK_LIBRARIES Qt6::QmlIntegration
     QT_STRICT_MODE_LEVEL 6.12
 )
 
