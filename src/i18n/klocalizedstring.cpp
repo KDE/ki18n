@@ -1248,7 +1248,8 @@ bool KLocalizedString::isApplicationTranslatedInto(const QString &language)
 {
     KLocalizedStringPrivateStatics *s = staticsKLSP();
 
-    return language == s->codeLanguage || !KCatalog::catalogLocaleDir(s->applicationDomain, language).isEmpty();
+    return language == s->codeLanguage || language == QStringView(s->codeLanguage).left(s->codeLanguage.indexOf(u'_'))
+        || !KCatalog::catalogLocaleDir(s->applicationDomain, language).isEmpty();
 }
 
 QSet<QString> KLocalizedString::availableApplicationTranslations()
