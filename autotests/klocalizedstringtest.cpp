@@ -391,15 +391,21 @@ void KLocalizedStringTest::miscMethods()
     KLocalizedString k;
     QVERIFY(k.isEmpty());
 
+    QSet<QString> availableLanguages;
     if (m_hasFrench) {
-        QSet<QString> availableLanguages;
         availableLanguages.insert("fr");
-        availableLanguages.insert("en_US");
-        if (m_hasCatalan) {
-            availableLanguages.insert("ca");
-        }
-        QCOMPARE(KLocalizedString::availableApplicationTranslations(), availableLanguages);
     }
+    if (m_hasCatalan) {
+        availableLanguages.insert("ca");
+    }
+    availableLanguages.insert("en_US");
+    QCOMPARE(KLocalizedString::availableApplicationTranslations(), availableLanguages);
+
+    for (const auto &language : availableLanguages) {
+        QVERIFY(KLocalizedString::isApplicationTranslatedInto(language));
+    }
+    QVERIFY(KLocalizedString::isApplicationTranslatedInto("en"));
+    QVERIFY(!KLocalizedString::isApplicationTranslatedInto("xy"));
 }
 
 // Same as translateToFrench, but using libintl directly (bindtextdomain+dgettext).
