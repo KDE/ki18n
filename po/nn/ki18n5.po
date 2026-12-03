@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdelibs4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 09:00+0000\n"
+"POT-Creation-Date: 2023-07-01 14:13+0000\n"
 "PO-Revision-Date: 2021-01-17 13:59+0100\n"
 "Last-Translator: Karl Ove Hufthammer <karl@huftis.org>\n"
 "Language-Team: Norwegian Nynorsk <l10n-no@nuug.no>\n"
@@ -314,70 +314,90 @@ msgstr "F12"
 #. - the <i> and <b> tags, does your language script work well with them?
 #: kuitsetup.cpp:732
 #, kde-format
-msgctxt "tag-format-pattern <title> plain"
+msgctxt ""
+"tag-format-pattern "
+"<title> plain"
 msgid "== %1 =="
 msgstr "══ %1 ══"
 
 #. i18n: KUIT pattern, see the comment to the first of these entries above.
 #: kuitsetup.cpp:737
 #, kde-format
-msgctxt "tag-format-pattern <title> rich"
+msgctxt ""
+"tag-format-pattern "
+"<title> rich"
 msgid "<h2>%1</h2>"
 msgstr "<h2>%1</h2>"
 
 #. i18n: KUIT pattern, see the comment to the first of these entries above.
 #: kuitsetup.cpp:745
 #, kde-format
-msgctxt "tag-format-pattern <subtitle> plain"
+msgctxt ""
+"tag-format-pattern "
+"<subtitle> plain"
 msgid "~ %1 ~"
 msgstr "∼ %1 ∼"
 
 #. i18n: KUIT pattern, see the comment to the first of these entries above.
 #: kuitsetup.cpp:750
 #, kde-format
-msgctxt "tag-format-pattern <subtitle> rich"
+msgctxt ""
+"tag-format-pattern "
+"<subtitle> rich"
 msgid "<h3>%1</h3>"
 msgstr "<h3>%1</h3>"
 
 #. i18n: KUIT pattern, see the comment to the first of these entries above.
 #: kuitsetup.cpp:758
 #, kde-format
-msgctxt "tag-format-pattern <para> plain"
+msgctxt ""
+"tag-format-pattern "
+"<para> plain"
 msgid "%1"
 msgstr "%1"
 
 #. i18n: KUIT pattern, see the comment to the first of these entries above.
 #: kuitsetup.cpp:763
 #, kde-format
-msgctxt "tag-format-pattern <para> rich"
+msgctxt ""
+"tag-format-pattern "
+"<para> rich"
 msgid "<p>%1</p>"
 msgstr "<p>%1</p>"
 
 #. i18n: KUIT pattern, see the comment to the first of these entries above.
 #: kuitsetup.cpp:771
 #, kde-format
-msgctxt "tag-format-pattern <list> plain"
+msgctxt ""
+"tag-format-pattern "
+"<list> plain"
 msgid "%1"
 msgstr "%1"
 
 #. i18n: KUIT pattern, see the comment to the first of these entries above.
 #: kuitsetup.cpp:776
 #, kde-format
-msgctxt "tag-format-pattern <list> rich"
+msgctxt ""
+"tag-format-pattern "
+"<list> rich"
 msgid "<ul>%1</ul>"
 msgstr "<ul>%1</ul>"
 
 #. i18n: KUIT pattern, see the comment to the first of these entries above.
 #: kuitsetup.cpp:784
 #, kde-format
-msgctxt "tag-format-pattern <item> plain"
+msgctxt ""
+"tag-format-pattern "
+"<item> plain"
 msgid "  * %1"
 msgstr "  – %1"
 
 #. i18n: KUIT pattern, see the comment to the first of these entries above.
 #: kuitsetup.cpp:789
 #, kde-format
-msgctxt "tag-format-pattern <item> rich"
+msgctxt ""
+"tag-format-pattern "
+"<item> rich"
 msgid "<li>%1</li>"
 msgstr "<li>%1</li>"
 
@@ -724,13 +744,17 @@ msgstr "<i>%1</i>"
 #. i18n: KUIT pattern, see the comment to the first of these entries above.
 #: kuitsetup.cpp:1058
 #, kde-format
-msgctxt "tag-format-pattern <nl> plain"
+msgctxt ""
+"tag-format-pattern <nl>"
+" plain"
 msgid "%1\n"
 msgstr "%1\n"
 
 #. i18n: KUIT pattern, see the comment to the first of these entries above.
 #: kuitsetup.cpp:1063
 #, kde-format
-msgctxt "tag-format-pattern <nl> rich"
+msgctxt ""
+"tag-format-pattern <nl>"
+" rich"
 msgid "%1<br/>"
 msgstr "%1<br/>"
