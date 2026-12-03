@@ -36,6 +36,7 @@
         \li \l{KI18nQml QML Types}
         \li \l{KI18nLocaleData C++ Classes}
         \li \l{KI18nLocaleData QML Types}
+        \li \l{CMake Commands in KI18n}
         \li \l{Obsolete Classes}
     \endlist
 */

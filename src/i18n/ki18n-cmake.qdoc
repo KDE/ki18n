@@ -1,0 +1,100 @@
+/*!
+\group cmake-commands-ki18n
+\title CMake Commands in KI18n
+\brief Lists CMake commands defined in KF6::I18n.
+
+The following CMake commands are defined when KF6::I18n is loaded, for instance
+with
+
+\code
+find_package(KF6I18n)
+\endcode
+*/
+
+/*!
+\page ki18n-cmake-ki18n-install.html
+\ingroup cmake-commands-ki18n
+
+\title ki18n_install
+\keyword ki18n_install()
+
+\summary {Builds and installs translation files.}
+
+\section1 Synopsis
+
+\badcode
+ki18n_install(po)
+\endcode
+
+\section1 Description
+
+Search for .po files and scripting modules and install them to the standard
+location. The instalation can be skipped using the KF_SKIP_PO_PROCESSING option.
+
+This is a convenience function which relies on the following directory
+structure:
+
+\badcode
+<podir>/
+<lang>/
+scripts/
+<domain>/
+*.js
+*.po
+\endcode
+
+.po files are passed to build-pofiles.cmake
+
+.js files are installed using build-tsfiles.cmake
+
+For example, given the following directory structure:
+
+\badcode
+po/
+fr/
+scripts/
+kfoo/
+kfoo.js
+kfoo.po
+\endcode
+
+KI18N_INSTALL(po) does the following:
+\list
+\li Compiles kfoo.po into kfoo.mo and installs it in ${KDE_INSTALL_LOCALEDIR}/fr/LC_MESSAGES or share/locale/fr/LC_MESSAGES if ${KDE_INSTALL_LOCALEDIR} is not set.
+\li Installs kfoo.js in ${KDE_INSTALL_LOCALEDIR}/fr/LC_SCRIPTS/kfoo
+\endlist
+*/
+
+/*!
+ \page ki18n-cmake-ki18n-wrap-ui.html
+ \ingroup cmake-commands-ki18n
+
+ \title ki18n_wrap_ui
+ \keyword ki18n_wrap_ui()
+
+ \summary {Create implementation for UI files.}
+
+ \section1 Synopsis
+
+ \badcode
+ ki18n_wrap_ui(<sources_var_name(|target (since 5.62))>
+    [<ui_file> [...]]
+ )
+ \endcode
+
+ \section1 Description
+
+ Creates the implementation files from the ui files and adds them to the list of sources,
+ either to the variable of the given name or, since KF 5.62, if the given argument is
+ a target (must not be an alias), to the list of private sources of that target.
+
+ Example usages:
+
+ \badcode
+ ki18n_wrap_ui(foo_SRCS ${ui_files})
+ \endcode
+
+ \badcode
+ ki18n_wrap_ui(foo ${ui_files})
+ \endcode
+ */
