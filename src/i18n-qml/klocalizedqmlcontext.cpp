@@ -29,10 +29,8 @@ class LanguageChangeWatcher : public QObject
 {
     Q_OBJECT
 public:
-    /*!
-        \brief Registers a QML engine to be notified on language change events.
-
-        \a engine The engine to notify.
+    /*
+        Registers a QML engine to be notified on language change events.
 
         If the engine is already registered, this is a no-op.
     */

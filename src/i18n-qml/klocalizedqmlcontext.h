@@ -94,7 +94,7 @@ class KLocalizedQmlContextPrivate;
     \nativetype KLocalizedQmlContext
     \inherits KI18n
     \inqmlmodule org.kde.ki18n
-    \brief Creatable variant of KI18n
+    \brief Creatable variant of KI18n.
 
     \sa KI18n
     \sa KLocalizedQmlContext::KLocalizedQmlContext()

@@ -27,7 +27,7 @@ qhp.KI18nQml.indexRoot           =
 
 qhp.KI18nQml.subprojects         = classes qmltypes
 qhp.KI18nQml.subprojects.classes.title = C++ Classes
-qhp.KI18nQml.subprojects.classes.indexTitle = KI18n QML C++ Classes
+qhp.KI18nQml.subprojects.classes.indexTitle = KI18nQML C++ Classes
 qhp.KI18nQml.subprojects.classes.selectors = class fake:headerfile
 qhp.KI18nQml.subprojects.classes.sortPages = true
 

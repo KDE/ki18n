@@ -13,7 +13,7 @@
 
 /*!
     \qmlmodule org.kde.ki18n
-    \title KI18nQml QML Types
+    \title KI18n QML Types
     \ingroup qmlmodules
     \brief Advanced internationalization framework.
 */

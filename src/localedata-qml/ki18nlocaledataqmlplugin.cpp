@@ -31,7 +31,7 @@ static QJSValue toJsValue(T value, QJSEngine *engine)
 }
 
 /*!
- * \qmltype Country
+ * \qmlsingletontype Country
  * \inqmlmodule org.kde.i18n.localeData
  */
 class KCountryFactory
@@ -84,7 +84,7 @@ private:
 };
 
 /*!
- * \qmltype CountrySubdivision
+ * \qmlsingletontype CountrySubdivision
  * \inqmlmodule org.kde.i18n.localeData
  */
 class KCountrySubdivisionFactory
@@ -111,7 +111,7 @@ public:
 };
 
 /*!
- * \qmltype TimeZone
+ * \qmlsingletontype TimeZone
  * \inqmlmodule org.kde.i18n.localeData
  */
 class KTimeZoneWrapper
