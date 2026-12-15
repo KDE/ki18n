@@ -9,13 +9,14 @@
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # Einars Sprugis <einars8@gmail.com>, 2009.
 # SPDX-FileCopyrightText: 2024 Toms Trasūns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdelibs4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2025-11-17 11:49+0000\n"
-"PO-Revision-Date: 2024-02-02 21:24+0200\n"
-"Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-13 10:31+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -201,7 +202,7 @@ msgstr "PrtScr"
 #: kuitsetup.cpp:362
 msgctxt "keyboard-key-name"
 msgid "Return"
-msgstr "Darbināt"
+msgstr "Return"
 
 #: kuitsetup.cpp:363
 msgctxt "keyboard-key-name"
@@ -241,7 +242,7 @@ msgstr "Tab"
 #: kuitsetup.cpp:370
 msgctxt "keyboard-key-name"
 msgid "Up"
-msgstr "Uz augšu"
+msgstr "Augšup"
 
 #: kuitsetup.cpp:371
 msgctxt "keyboard-key-name"
