@@ -108,7 +108,7 @@ public:
      *
      * Returns finalized translation
      */
-    Q_REQUIRED_RESULT QString toString() const;
+    [[nodiscard]] QString toString() const;
 
     /*!
      * Like toString, but look for translation only in given languages.
@@ -120,7 +120,7 @@ public:
      * \a languages list of language codes (by decreasing priority)
      * Returns finalized translation
      */
-    Q_REQUIRED_RESULT QString toString(const QStringList &languages) const;
+    [[nodiscard]] QString toString(const QStringList &languages) const;
 
     /*!
      * Like toString, but look for translation in the given domain.
@@ -131,7 +131,7 @@ public:
      *
      * Returns finalized translation
      */
-    Q_REQUIRED_RESULT QString toString(const char *domain) const;
+    [[nodiscard]] QString toString(const char *domain) const;
 
     /*!
      * Like toString, but resolve KUIT markup into given visual format.
@@ -145,7 +145,7 @@ public:
      *
      * Returns finalized translation
      */
-    Q_REQUIRED_RESULT QString toString(Kuit::VisualFormat format) const;
+    [[nodiscard]] QString toString(Kuit::VisualFormat format) const;
 
     /*!
      * Indicate to look for translation only in given languages.
@@ -154,7 +154,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString withLanguages(const QStringList &languages) const;
+    [[nodiscard]] KLocalizedString withLanguages(const QStringList &languages) const;
 
     /*!
      * Indicate to look for translation in the given domain.
@@ -162,7 +162,7 @@ public:
      * \a domain the translation domain
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString withDomain(const char *domain) const;
+    [[nodiscard]] KLocalizedString withDomain(const char *domain) const;
 
     /*!
      * Indicate to resolve KUIT markup into given visual format.
@@ -173,7 +173,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString withFormat(Kuit::VisualFormat format) const;
+    [[nodiscard]] KLocalizedString withFormat(Kuit::VisualFormat format) const;
 
     /*!
      * Substitute an int argument into the message.
@@ -191,7 +191,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString subs(int a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const;
+    [[nodiscard]] KLocalizedString subs(int a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const;
 
     /*!
      * Substitute an unsigned int argument into the message.
@@ -209,7 +209,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString subs(uint a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const;
+    [[nodiscard]] KLocalizedString subs(uint a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const;
 
     /*!
      * Substitute a long argument into the message.
@@ -227,7 +227,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString subs(long a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const;
+    [[nodiscard]] KLocalizedString subs(long a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const;
 
     /*!
      * Substitute an unsigned long argument into the message.
@@ -245,7 +245,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString subs(ulong a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const;
+    [[nodiscard]] KLocalizedString subs(ulong a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const;
 
     /*!
      * Substitute a long long argument into the message.
@@ -263,7 +263,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString subs(qlonglong a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const;
+    [[nodiscard]] KLocalizedString subs(qlonglong a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const;
 
     /*!
      * Substitute an unsigned long long argument into the message.
@@ -281,7 +281,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString subs(qulonglong a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const;
+    [[nodiscard]] KLocalizedString subs(qulonglong a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const;
 
     /*!
      * Substitute a double argument into the message.
@@ -300,7 +300,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString subs(double a, int fieldWidth = 0, char format = 'g', int precision = -1, QChar fillChar = QLatin1Char(' ')) const;
+    [[nodiscard]] KLocalizedString subs(double a, int fieldWidth = 0, char format = 'g', int precision = -1, QChar fillChar = QLatin1Char(' ')) const;
 
     /*!
      * Substitute a QChar argument into the message.
@@ -315,7 +315,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString subs(QChar a, int fieldWidth = 0, QChar fillChar = QLatin1Char(' ')) const;
+    [[nodiscard]] KLocalizedString subs(QChar a, int fieldWidth = 0, QChar fillChar = QLatin1Char(' ')) const;
 
     /*!
      * Substitute a QString argument into the message.
@@ -330,7 +330,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString subs(const QString &a, int fieldWidth = 0, QChar fillChar = QLatin1Char(' ')) const;
+    [[nodiscard]] KLocalizedString subs(const QString &a, int fieldWidth = 0, QChar fillChar = QLatin1Char(' ')) const;
 
     /*!
      * Substitute another KLocalizedString into the message.
@@ -345,7 +345,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString subs(const KLocalizedString &a, int fieldWidth = 0, QChar fillChar = QLatin1Char(' ')) const;
+    [[nodiscard]] KLocalizedString subs(const KLocalizedString &a, int fieldWidth = 0, QChar fillChar = QLatin1Char(' ')) const;
 
     /*!
      * Add dynamic context to the message.
@@ -358,7 +358,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString inContext(const QString &key, const QString &value) const;
+    [[nodiscard]] KLocalizedString inContext(const QString &key, const QString &value) const;
 
     /*!
      * Relax matching between placeholders and arguments.
@@ -377,7 +377,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString relaxSubs() const;
+    [[nodiscard]] KLocalizedString relaxSubs() const;
 
     /*!
      * Do not resolve KUIT markup.
@@ -389,14 +389,14 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT KLocalizedString ignoreMarkup() const;
+    [[nodiscard]] KLocalizedString ignoreMarkup() const;
 
     /*!
      * Returns the untranslated text.
      *
      * \since 5.64
      */
-    Q_REQUIRED_RESULT QByteArray untranslatedText() const;
+    [[nodiscard]] QByteArray untranslatedText() const;
 
     /*!
      * Set the given domain as application's main domain.
@@ -539,7 +539,7 @@ public:
      *
      * Returns path to the localized file if found, original path otherwise
      */
-    Q_REQUIRED_RESULT static QString localizedFilePath(const QString &filePath);
+    [[nodiscard]] static QString localizedFilePath(const QString &filePath);
 
     /*!
      * Remove accelerator marker from a UI text label.
@@ -556,7 +556,7 @@ public:
      *
      * Returns label without the accelerator marker
      */
-    Q_REQUIRED_RESULT static QString removeAcceleratorMarker(const QString &label);
+    [[nodiscard]] static QString removeAcceleratorMarker(const QString &label);
 
 private:
     // exported because called from inline KLazyLocalizedString::operator KLocalizedString()

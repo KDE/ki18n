@@ -69,7 +69,7 @@ public:
      *  The translation domain active at this point will be used. This means this has to be
      *  called in the same translation domain the corresponding kli18n call is in.
      */
-    Q_REQUIRED_RESULT inline operator KLocalizedString() const
+    [[nodiscard]] inline operator KLocalizedString() const
     {
         if (!m_text) {
             return KLocalizedString();
@@ -93,13 +93,13 @@ public:
      *
      * Returns \c true if the message is empty, \c false otherwise
      */
-    Q_REQUIRED_RESULT constexpr inline bool isEmpty() const
+    [[nodiscard]] constexpr inline bool isEmpty() const
     {
         return (m_text == nullptr) || (m_text[0] == '\0');
     }
 
     /*! Returns the raw untranslated text as passed to \a kli18n*. */
-    Q_REQUIRED_RESULT constexpr inline const char *untranslatedText() const
+    [[nodiscard]] constexpr inline const char *untranslatedText() const
     {
         return m_text;
     }
@@ -114,7 +114,7 @@ public:
      *
      * Returns finalized translation
      */
-    Q_REQUIRED_RESULT inline QString toString() const
+    [[nodiscard]] inline QString toString() const
     {
         return this->operator KLocalizedString().toString();
     }
@@ -128,7 +128,7 @@ public:
      * \a languages list of language codes (by decreasing priority)
      * Returns finalized translation
      */
-    Q_REQUIRED_RESULT inline QString toString(const QStringList &languages) const
+    [[nodiscard]] inline QString toString(const QStringList &languages) const
     {
         return this->operator KLocalizedString().toString(languages);
     }
@@ -140,7 +140,7 @@ public:
      *
      * Returns finalized translation
      */
-    Q_REQUIRED_RESULT inline QString toString(const char *domain) const
+    [[nodiscard]] inline QString toString(const char *domain) const
     {
         return this->operator KLocalizedString().toString(domain);
     }
@@ -155,7 +155,7 @@ public:
      *
      * Returns finalized translation
      */
-    Q_REQUIRED_RESULT inline QString toString(Kuit::VisualFormat format) const
+    [[nodiscard]] inline QString toString(Kuit::VisualFormat format) const
     {
         return this->operator KLocalizedString().toString(format);
     }
@@ -167,7 +167,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString withLanguages(const QStringList &languages) const
+    [[nodiscard]] inline KLocalizedString withLanguages(const QStringList &languages) const
     {
         return this->operator KLocalizedString().withLanguages(languages);
     }
@@ -179,7 +179,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString withDomain(const char *domain) const
+    [[nodiscard]] inline KLocalizedString withDomain(const char *domain) const
     {
         return this->operator KLocalizedString().withDomain(domain);
     }
@@ -193,7 +193,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString withFormat(Kuit::VisualFormat format) const
+    [[nodiscard]] inline KLocalizedString withFormat(Kuit::VisualFormat format) const
     {
         return this->operator KLocalizedString().withFormat(format);
     }
@@ -214,7 +214,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString subs(int a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const
+    [[nodiscard]] inline KLocalizedString subs(int a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const
     {
         return this->operator KLocalizedString().subs(a, fieldWidth, base, fillChar);
     }
@@ -235,7 +235,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString subs(uint a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const
+    [[nodiscard]] inline KLocalizedString subs(uint a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const
     {
         return this->operator KLocalizedString().subs(a, fieldWidth, base, fillChar);
     }
@@ -256,7 +256,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString subs(long a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const
+    [[nodiscard]] inline KLocalizedString subs(long a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const
     {
         return this->operator KLocalizedString().subs(a, fieldWidth, base, fillChar);
     }
@@ -277,7 +277,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString subs(ulong a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const
+    [[nodiscard]] inline KLocalizedString subs(ulong a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const
     {
         return this->operator KLocalizedString().subs(a, fieldWidth, base, fillChar);
     }
@@ -298,7 +298,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString subs(qlonglong a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const
+    [[nodiscard]] inline KLocalizedString subs(qlonglong a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const
     {
         return this->operator KLocalizedString().subs(a, fieldWidth, base, fillChar);
     }
@@ -319,7 +319,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString subs(qulonglong a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const
+    [[nodiscard]] inline KLocalizedString subs(qulonglong a, int fieldWidth = 0, int base = 10, QChar fillChar = QLatin1Char(' ')) const
     {
         return this->operator KLocalizedString().subs(a, fieldWidth, base, fillChar);
     }
@@ -340,7 +340,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString subs(double a, int fieldWidth = 0, char format = 'g', int precision = -1, QChar fillChar = QLatin1Char(' ')) const
+    [[nodiscard]] inline KLocalizedString subs(double a, int fieldWidth = 0, char format = 'g', int precision = -1, QChar fillChar = QLatin1Char(' ')) const
     {
         return this->operator KLocalizedString().subs(a, fieldWidth, format, precision, fillChar);
     }
@@ -358,7 +358,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString subs(QChar a, int fieldWidth = 0, QChar fillChar = QLatin1Char(' ')) const
+    [[nodiscard]] inline KLocalizedString subs(QChar a, int fieldWidth = 0, QChar fillChar = QLatin1Char(' ')) const
     {
         return this->operator KLocalizedString().subs(a, fieldWidth, fillChar);
     }
@@ -376,7 +376,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString subs(const QString &a, int fieldWidth = 0, QChar fillChar = QLatin1Char(' ')) const
+    [[nodiscard]] inline KLocalizedString subs(const QString &a, int fieldWidth = 0, QChar fillChar = QLatin1Char(' ')) const
     {
         return this->operator KLocalizedString().subs(a, fieldWidth, fillChar);
     }
@@ -394,7 +394,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString subs(const KLocalizedString &a, int fieldWidth = 0, QChar fillChar = QLatin1Char(' ')) const
+    [[nodiscard]] inline KLocalizedString subs(const KLocalizedString &a, int fieldWidth = 0, QChar fillChar = QLatin1Char(' ')) const
     {
         return this->operator KLocalizedString().subs(a, fieldWidth, fillChar);
     }
@@ -410,7 +410,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString inContext(const QString &key, const QString &value) const
+    [[nodiscard]] inline KLocalizedString inContext(const QString &key, const QString &value) const
     {
         return this->operator KLocalizedString().inContext(key, value);
     }
@@ -432,7 +432,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString relaxSubs() const
+    [[nodiscard]] inline KLocalizedString relaxSubs() const
     {
         return this->operator KLocalizedString().relaxSubs();
     }
@@ -447,7 +447,7 @@ public:
      *
      * Returns updated KLocalizedString
      */
-    Q_REQUIRED_RESULT inline KLocalizedString ignoreMarkup() const
+    [[nodiscard]] inline KLocalizedString ignoreMarkup() const
     {
         return this->operator KLocalizedString().ignoreMarkup();
     }
